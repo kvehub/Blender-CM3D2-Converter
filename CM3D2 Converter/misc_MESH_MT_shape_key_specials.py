@@ -177,7 +177,8 @@ class shape_key_transfer_op(_op_base):
     is_bind_current_mix = bpy.props.BoolProperty(name="Bind to current source mix", default=False)
     subdivide_number    = bpy.props.IntProperty (name="参照元の分割", default=1, min=0, max=10, soft_min=0, soft_max=10)
 
-    def __init__(self):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
         self.target_ob = None
         self.source_ob = None
         self.og_source_ob = None
